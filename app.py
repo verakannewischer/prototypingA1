@@ -1,4 +1,4 @@
-"""
+ """
 app.py  –  Vitality Leisure Park  –  Capacity Viewer
 """
 
@@ -351,25 +351,33 @@ elif st.session_state.page == "manager":
 
     xlabels = [f"{r['weekday_short']}<br>{r['date'].strftime('%d.%m')}" for _,r in fc7.iterrows()]
 
-    fig_bar = go.Figure(go.Bar(
+    fig_bar = go.Figure()
+    fig_bar.add_trace(go.Bar(
         x=xlabels,
         y=fc7["visitors"],
         marker_color=bar_colors,
-        text=fc7["visitors"].apply(lambda v: f"{v:,}"),
+        text=fc7["visitors"].tolist(),
         textposition="outside",
-        textfont=dict(color="#e2e8f0", size=12),
     ))
-    fig_bar.add_hline(y=1350, line_dash="dash", line_color="#f87171",
-                      annotation_text="Busy", annotation_font_color="#f87171")
-    fig_bar.add_hline(y=900, line_dash="dash", line_color="#4ade80",
-                      annotation_text="Quiet", annotation_font_color="#4ade80")
     fig_bar.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#94a3b8"),
         xaxis=dict(showgrid=False),
-        yaxis=dict(gridcolor="#1e3a5f", title="Visitors"),
-        height=360, margin=dict(t=30,b=10,l=0,r=60),
+        yaxis=dict(gridcolor="#1e3a5f", title="Visitors", range=[0, fc7["visitors"].max()*1.2]),
+        height=360, margin=dict(t=30,b=10,l=0,r=10),
         showlegend=False,
+        shapes=[
+            dict(type="line", x0=0, x1=1, xref="paper", y0=1350, y1=1350,
+                 line=dict(color="#f87171", width=1.5, dash="dash")),
+            dict(type="line", x0=0, x1=1, xref="paper", y0=900, y1=900,
+                 line=dict(color="#4ade80", width=1.5, dash="dash")),
+        ],
+        annotations=[
+            dict(x=1, xref="paper", y=1350, text="Busy", showarrow=False,
+                 font=dict(color="#f87171", size=11), xanchor="right"),
+            dict(x=1, xref="paper", y=900, text="Quiet", showarrow=False,
+                 font=dict(color="#4ade80", size=11), xanchor="right"),
+        ],
     )
     st.plotly_chart(fig_bar, use_container_width=True)
 
@@ -410,14 +418,8 @@ elif st.session_state.page == "manager":
         fill="tozeroy",
         fillcolor="rgba(14,165,233,0.08)",
     ))
-    fig14.add_hrect(y0=900, y1=1350,
-                    fillcolor="rgba(251,146,60,0.05)", line_width=0,
-                    annotation_text="Moderate zone", annotation_font_color="#fb923c",
-                    annotation_position="top left")
-    fig14.add_hrect(y0=1350, y1=2500,
-                    fillcolor="rgba(248,113,113,0.05)", line_width=0,
-                    annotation_text="Busy zone", annotation_font_color="#f87171",
-                    annotation_position="top left")
+    fig14.add_hrect(y0=900, y1=1350, fillcolor="rgba(251,146,60,0.05)", line_width=0)
+    fig14.add_hrect(y0=1350, y1=2500, fillcolor="rgba(248,113,113,0.05)", line_width=0)
     fig14.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#94a3b8"),
@@ -655,26 +657,34 @@ elif st.session_state.page == "client":
     all_fc = build_forecast(n_days)
     best_date = top["date"].strftime("%d.%m")
 
+    x_labels = [r["date"].strftime("%d.%m") for _,r in all_fc.iterrows()]
+    y_vals    = all_fc["visitors"].tolist()
+    best_x    = top["date"].strftime("%d.%m")
+    best_y    = top["visitors"]
+
     fig_ln = go.Figure()
     fig_ln.add_trace(go.Scatter(
-        x=[r["date"].strftime("%d.%m") for _,r in all_fc.iterrows()],
-        y=all_fc["visitors"],
+        x=x_labels, y=y_vals,
         mode="lines+markers",
         line=dict(color="#0ea5e9", width=2.5),
-        marker=dict(size=8, color="#38bdf8"),
+        marker=dict(size=7, color="#38bdf8"),
         fill="tozeroy",
         fillcolor="rgba(14,165,233,0.07)",
+        showlegend=False,
     ))
-    fig_ln.add_vline(
-        x=best_date, line_dash="dot", line_color="#4ade80",
-        annotation_text="⭐ Best for you",
-        annotation_font_color="#4ade80",
-    )
+    fig_ln.add_trace(go.Scatter(
+        x=[best_x], y=[best_y],
+        mode="markers",
+        marker=dict(size=16, color="#4ade80"),
+        name="Best day",
+        showlegend=True,
+    ))
     fig_ln.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#94a3b8"),
         xaxis=dict(showgrid=False),
         yaxis=dict(gridcolor="#1e3a5f", title="Expected visitors"),
+        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color="#4ade80")),
         height=290, margin=dict(t=20,b=10,l=0,r=10),
     )
     st.plotly_chart(fig_ln, use_container_width=True)
