@@ -84,7 +84,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
 /* selectbox / radio labels */
 .stSelectbox label, .stRadio label, .stSlider label { color:#94a3b8 !important; font-size:.85rem !important; }
 
-h1,h2,h3 {color:#ffffff;}
+h1,h2,h3 {color:#e2e8f0;}
 </style>
 """, unsafe_allow_html=True)
 
