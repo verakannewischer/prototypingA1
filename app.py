@@ -240,7 +240,7 @@ if st.session_state.page == "home":
         </p>
         <p style="font-size:1rem; color:#cbd5e1; margin-top:12px; max-width:520px; margin-left:auto; margin-right:auto;">
             AI-powered visitor forecasts for smarter operations and better guest experiences —
-            powered by 17 years of real data and live weather from {city}.
+            powered by historical data and live weather from {city}.
         </p>
     </div>
     """.format(city=CITY_NAME), unsafe_allow_html=True)
