@@ -49,7 +49,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
 }
 .kpi-num  { font-size: 2.4rem; font-weight: 800; color: #38bdf8; line-height:1.1; }
 .kpi-lbl  { font-size: 0.82rem; color: #64748b; margin-top: 4px; }
-.kpi-sub  { font-size: 0.78rem; margin-top: 6px; }
+.kpi-sub  { font-size: 0.78rem; margin-top: 6px; color: #94a3b8; }
 .up   { color: #34d399; }
 .down { color: #f87171; }
 
@@ -360,11 +360,9 @@ elif st.session_state.page == "manager":
         textfont=dict(color="#e2e8f0", size=12),
     ))
     fig_bar.add_hline(y=1350, line_dash="dash", line_color="#f87171",
-                      annotation_text="Busy", annotation_font_color="#f87171",
-                      annotation_position="right")
+                      annotation_text="Busy", annotation_font_color="#f87171")
     fig_bar.add_hline(y=900, line_dash="dash", line_color="#4ade80",
-                      annotation_text="Quiet", annotation_font_color="#4ade80",
-                      annotation_position="right")
+                      annotation_text="Quiet", annotation_font_color="#4ade80")
     fig_bar.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#94a3b8"),
@@ -614,30 +612,20 @@ elif st.session_state.page == "client":
         """, unsafe_allow_html=True)
 
     with h2:
-        # Gauge
         gauge_color = "#4ade80" if cl=="quiet" else ("#fb923c" if cl=="moderate" else "#f87171")
-        fig_g = go.Figure(go.Indicator(
-            mode="gauge+number",
-            value=top["visitors"],
-            gauge={
-                "axis": {"range":[0,2000], "tickcolor":"#64748b"},
-                "bar":  {"color": gauge_color},
-                "steps":[
-                    {"range":[0,900],    "color":"#052e16"},
-                    {"range":[900,1350], "color":"#431407"},
-                    {"range":[1350,2000],"color":"#450a0a"},
-                ],
-                "bgcolor":"#0a1628", "bordercolor":"#1e3a5f",
-            },
-            number={"font":{"color":gauge_color}},
-            title={"text":"Expected visitors","font":{"color":"#64748b","size":12}},
-        ))
-        fig_g.update_layout(
-            paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#94a3b8"),
-            height=200, margin=dict(t=20,b=10,l=20,r=20),
-        )
-        st.plotly_chart(fig_g, use_container_width=True)
+        pct = min(100, int(top["visitors"] / 2000 * 100))
+        st.markdown(f"""
+        <div class="card" style="text-align:center; padding:20px;">
+            <div style="font-size:2rem; font-weight:800; color:{gauge_color};">{top['visitors']:,}</div>
+            <div style="font-size:.8rem; color:#64748b; margin:6px 0 10px;">Expected visitors</div>
+            <div style="background:#1e3a5f; border-radius:8px; height:12px; width:100%;">
+                <div style="background:{gauge_color}; width:{pct}%; height:12px; border-radius:8px;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:.7rem; color:#475569; margin-top:4px;">
+                <span>0</span><span>1,000</span><span>2,000</span>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
     # ── All ranked ─────────────────────────────────────────────────────────
     st.markdown('<div class="sec">All Days Ranked for You</div>', unsafe_allow_html=True)
