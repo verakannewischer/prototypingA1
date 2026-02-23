@@ -1,4 +1,4 @@
-# Vitality Leisure Park — Capacity Intelligence Viewer
+# Vitality Leisure Park — Capacity Dashboard
 
 A Streamlit prototype predicting daily visitor counts and helping
 guests and managers make decisions.
@@ -10,8 +10,7 @@ Welcome screen with live weather and navigation to both dashboards.
 
 ### Manager Dashboard
 - KPI cards: weekly total, daily average vs. historical baseline, peak/quiet day
-- 7-day colour-coded bar chart with staffing thresholds
-- 14-day rolling forecast with **range slider**
+- 7-day bar chart 
 - Monthly outlook (next 6 months) based on seasonal averages
 - Historical heatmap: weekday × month patterns
 - Year-over-year trend comparison (multi-year selector)
@@ -29,9 +28,8 @@ Welcome screen with live weather and navigation to both dashboards.
 - **Features:** One-hot weekday, one-hot weather, temperature category + ordinal,
   cyclical month/DOY encoding, weekend flag, season
 - **Algorithm:** Gradient Boosting Regressor (scikit-learn)
-- **Accuracy:** CV MAE ≈ 149 visitors/day · R² ≈ 0.70
 - **Weather:** Live 14-day forecast via [Open-Meteo API](https://open-meteo.com/)
-  (Entered coordinates for Bad Salzuflen, free, no API key)
+  (free, no API key)
 
 ## File Structure
 
