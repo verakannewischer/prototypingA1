@@ -650,12 +650,12 @@ elif st.session_state.page == "client":
             st.markdown(f"""
             <div class="rec">
                 <div class="rec-rank">{medals[i]}</div>
-                <div class="rec-date">{row['weekday'][:3]} · {row['date'].strftime('%d.%m.%Y')}</div>
-                <div class="rec-detail">
+                <div class="rec-date" style="color:#ffffff;">{row['weekday'][:3]} · {row['date'].strftime('%d.%m.%Y')}</div>
+                <div class="rec-detail" style="color:#e2e8f0;">
                     {_wx_icon(row['wx'])} {row['wx'].title()} &nbsp;
                     {_tc_icon(row['tc'])} {tmp2}
                 </div>
-                <div class="rec-detail">👥 ~{row['visitors']:,} visitors</div>
+                <div class="rec-detail" style="color:#e2e8f0;">👥 ~{row['visitors']:,} visitors</div>
                 <span class="badge {bcls2}">{btxt2}</span>
             </div>
             """, unsafe_allow_html=True)
