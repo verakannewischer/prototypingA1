@@ -146,7 +146,6 @@ def _wmo(c):
 
 def _tcat(t):
     if t < 0:   return "freezing"
-    if t < 5:   return "cold"
     if t < 12:  return "cool"
     if t < 18:  return "mild"
     if t < 25:  return "warm"
