@@ -370,13 +370,6 @@ elif st.session_state.page == "manager":
     # ── Weather + staffing table ────────────────────────────────────────────
     st.markdown('<div class="sec">Daily Breakdown & Staffing Guide</div>', unsafe_allow_html=True)
 
-    def staff(v):
-        if v < 700:  return "Skeleton (2–3)"
-        if v < 900:  return "Minimal (3–4)"
-        if v < 1200: return "Standard (5–6)"
-        if v < 1500: return "Full (7–8)"
-        return "🔴 All hands (9+)"
-
     tbl = []
     for _, r in fc7.iterrows():
         tmp = f"{r['temp_val']:.0f}°C" if r["temp_val"] is not None else r["tc"].title()
@@ -385,8 +378,7 @@ elif st.session_state.page == "manager":
             "Weather":   f"{_wx_icon(r['wx'])} {r['wx'].title()}",
             "Temp":      f"{_tc_icon(r['tc'])} {tmp}",
             "Visitors":  f"{r['visitors']:,}",
-            "Crowd":     r["crowd_badge"],
-            "Staffing":  staff(r["visitors"]),
+            "Crowd":     r["crowd_badge"]
         })
     st.dataframe(pd.DataFrame(tbl), use_container_width=True, hide_index=True)
 
