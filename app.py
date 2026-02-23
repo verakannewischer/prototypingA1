@@ -55,7 +55,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
 
 /* Section title */
 .sec { font-size:1.15rem; font-weight:700; color:#e2e8f0;
-       border-left:4px solid #0ea5e9; padding-left:10px; margin:28px 0 14px; }
+       border-left:4px solid #000000; padding-left:10px; margin:28px 0 14px; }
 
 /* Crowd badges */
 .badge {display:inline-block; padding:4px 12px; border-radius:20px;
@@ -266,7 +266,7 @@ if st.session_state.page == "home":
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">📊</div>
             <h2 style="margin:10px 0 6px; font-size:1.5rem;">Manager Dashboard</h2>
-            <p style="color:#e2e8f0; font-size:.9rem; margin-bottom:20px;">
+            <p style="color:#FFFFFF; font-size:.9rem; margin-bottom:20px;">
                 7-day forecast, monthly outlook, weather integration,
                 staffing signals and historical trends.
             </p>
@@ -278,8 +278,8 @@ if st.session_state.page == "home":
         st.markdown("""
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">🔍</div>
-            <h2 style="margin:10px 0 6px; font-size:1.5rem;">Plan My Visit</h2>
-            <p style="color:#e2e8f0; font-size:.9rem; margin-bottom:20px;">
+            <h2 style="margin:10px 0 6px; font-size:1.5rem;">Visitor Dashboard</h2>
+            <p style="color:#FFFFFF; font-size:.9rem; margin-bottom:20px;">
                 Tell us your preferences — we'll find your perfect day
                 based on crowd levels and weather.
             </p>
