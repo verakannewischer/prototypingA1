@@ -50,7 +50,7 @@ wx_dummies = pd.get_dummies(df["weather_condition"], prefix="wx").astype(int)
 df = pd.concat([df, wx_dummies], axis=1)
 
 # Temperature ordinal
-temp_order = {"freezing": 0, "cold": 1, "cool": 2, "mild": 3, "warm": 4, "hot": 5}
+temp_order = {"freezing": 0, "cool": 1, "mild": 2, "warm": 3, "hot": 4}
 df["temp_num"] = df["temp_category"].map(temp_order).fillna(2)
 
 # Temperature one-hot
