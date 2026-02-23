@@ -292,7 +292,6 @@ if st.session_state.page == "home":
     <p style="text-align:center; color:#94a3b8; font-size:.78rem; margin-top:50px;">
         Model accuracy ≈ ±{meta['cv_mae']:.0f} visitors/day &nbsp;·&nbsp;
         R² {meta['r2']:.2f} &nbsp;·&nbsp;
-        Trained on 6 000+ daily records (2008–2025)
     </p>
     """, unsafe_allow_html=True)
 
