@@ -26,7 +26,7 @@ st.markdown("""
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
     background-color: #050d1a;
-    color: #e2e8f0;
+    color: #000000;
 }
 
 /* Hide default streamlit chrome */
@@ -54,7 +54,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
 .down { color: #f87171; }
 
 /* Section title */
-.sec { font-size:1.15rem; font-weight:700; color:#e2e8f0;
+.sec { font-size:1.15rem; font-weight:700; color:#000000;
        border-left:4px solid #000000; padding-left:10px; margin:28px 0 14px; }
 
 /* Crowd badges */
@@ -69,8 +69,8 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
       border:1px solid #1e3a5f; border-radius:14px;
       padding:18px 20px; margin-bottom:10px;}
 .rec-rank {font-size:1.8rem; line-height:1;}
-.rec-date {font-size:1.1rem; font-weight:700; color:#e2e8f0; margin-top:4px;}
-.rec-detail{font-size:.84rem; color:#e2e8f0; margin-top:3px;}
+.rec-date {font-size:1.1rem; font-weight:700; color:#000000; margin-top:4px;}
+.rec-detail{font-size:.84rem; color:#000000; margin-top:3px;}
 
 /* Buttons */
 .stButton>button {
@@ -84,7 +84,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
 /* selectbox / radio labels */
 .stSelectbox label, .stRadio label, .stSlider label { color:#94a3b8 !important; font-size:.85rem !important; }
 
-h1,h2,h3 {color:#e2e8f0;}
+h1,h2,h3 {color:#000000;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -232,7 +232,7 @@ if st.session_state.page == "home":
     st.markdown("""
     <div style="text-align:center; padding: 60px 20px 40px;">
         <div style="font-size:4rem;">💧</div>
-        <h1 style="font-size:2.8rem; font-weight:800; color:#e2e8f0; margin:10px 0 6px;">
+        <h1 style="font-size:2.8rem; font-weight:800; color:#000000; margin:10px 0 6px;">
             Vitality Leisure Park
         </h1>
         <p style="font-size:1.25rem; color:#38bdf8; font-weight:600; margin:0;">
@@ -252,7 +252,7 @@ if st.session_state.page == "home":
         st.markdown(f"""
         <div style="text-align:center; margin-bottom:40px;">
             <span style="background:#0f2340; border:1px solid #1e3a5f; border-radius:20px;
-                         padding:8px 20px; font-size:.9rem; color:#e2e8f0;">
+                         padding:8px 20px; font-size:.9rem; color:#000000;">
                 📍 {CITY_NAME} · Today: {_wx_icon(t['weather_label'])} {t['weather_label'].title()} · 
                 {_tc_icon(t['temp_category'])} {t['temp_avg']:.0f}°C
             </span>
@@ -448,7 +448,7 @@ elif st.session_state.page == "manager":
         marker_line_width=1.2,
         text=fm_df["expected"].apply(lambda v: f"{v:,}"),
         textposition="outside",
-        textfont=dict(color="#e2e8f0", size=11),
+        textfont=dict(color="#000000", size=11),
     ))
     fig_mon.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -588,11 +588,11 @@ elif st.session_state.page == "client":
             <div style="color:#fbbf24; font-weight:700; font-size:1rem;">
                 ☀️ No sunny days in the forecast window
             </div>
-            <div style="color:#e2e8f0; font-size:.9rem; margin-top:6px;">
+            <div style="color:#000000; font-size:.9rem; margin-top:6px;">
                 Unfortunately the weather forecast shows no sunny days for your selected period.
                 Here is what is available: {wx_summary}
             </div>
-            <div style="color:#e2e8f0; font-size:.82rem; margin-top:4px;">
+            <div style="color:#000000; font-size:.82rem; margin-top:4px;">
                 Showing the best options based on your other preferences.
             </div>
         </div>
@@ -613,7 +613,7 @@ elif st.session_state.page == "client":
             <div style="font-size:2rem; font-weight:800; color:#ffffff;">
                 {top['weekday']}  ·  {top['date'].strftime('%d %B %Y')}
             </div>
-            <div style="font-size:1rem; color:#e2e8f0; margin-top:10px;">
+            <div style="font-size:1rem; color:#000000; margin-top:10px;">
                 {_wx_icon(top['wx'])} {top['wx'].title()} &nbsp;|&nbsp;
                 {_tc_icon(top['tc'])} {tmp_str} &nbsp;|&nbsp;
                 👥 ~{top['visitors']:,} visitors expected
