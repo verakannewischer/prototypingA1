@@ -342,44 +342,31 @@ elif st.session_state.page == "manager":
 
     # ── 7-day bar chart ────────────────────────────────────────────────────
     st.markdown('<div class="sec">7-Day Visitor Forecast</div>', unsafe_allow_html=True)
+    try:
+        bar_colors = []
+        for v in fc7["visitors"]:
+            if   v < 900:  bar_colors.append("#4ade80")
+            elif v < 1350: bar_colors.append("#fb923c")
+            else:          bar_colors.append("#f87171")
 
-    bar_colors = []
-    for v in fc7["visitors"]:
-        if   v < 900:  bar_colors.append("#4ade80")
-        elif v < 1350: bar_colors.append("#fb923c")
-        else:          bar_colors.append("#f87171")
+        xlabels = [f"{str(r['weekday_short'])}" for _,r in fc7.iterrows()]
+        yvals   = [int(v) for v in fc7["visitors"].tolist()]
 
-    xlabels = [f"{r['weekday_short']}<br>{r['date'].strftime('%d.%m')}" for _,r in fc7.iterrows()]
-
-    fig_bar = go.Figure()
-    fig_bar.add_trace(go.Bar(
-        x=xlabels,
-        y=fc7["visitors"],
-        marker_color=bar_colors,
-        text=fc7["visitors"].tolist(),
-        textposition="outside",
-    ))
-    fig_bar.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#94a3b8"),
-        xaxis=dict(showgrid=False),
-        yaxis=dict(gridcolor="#1e3a5f", title="Visitors", range=[0, fc7["visitors"].max()*1.2]),
-        height=360, margin=dict(t=30,b=10,l=0,r=10),
-        showlegend=False,
-        shapes=[
-            dict(type="line", x0=0, x1=1, xref="paper", y0=1350, y1=1350,
-                 line=dict(color="#f87171", width=1.5, dash="dash")),
-            dict(type="line", x0=0, x1=1, xref="paper", y0=900, y1=900,
-                 line=dict(color="#4ade80", width=1.5, dash="dash")),
-        ],
-        annotations=[
-            dict(x=1, xref="paper", y=1350, text="Busy", showarrow=False,
-                 font=dict(color="#f87171", size=11), xanchor="right"),
-            dict(x=1, xref="paper", y=900, text="Quiet", showarrow=False,
-                 font=dict(color="#4ade80", size=11), xanchor="right"),
-        ],
-    )
-    st.plotly_chart(fig_bar, use_container_width=True)
+        fig_bar = go.Figure()
+        fig_bar.add_trace(go.Bar(x=xlabels, y=yvals, marker_color=bar_colors))
+        fig_bar.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#94a3b8"),
+            xaxis=dict(showgrid=False),
+            yaxis=dict(gridcolor="#1e3a5f", title="Visitors"),
+            height=360, margin=dict(t=30,b=10,l=0,r=10),
+            showlegend=False,
+        )
+        st.plotly_chart(fig_bar, use_container_width=True)
+    except Exception as e:
+        st.error(f"Chart error: {e}")
+        st.write("fc7 dtypes:", fc7.dtypes.to_dict())
+        st.write("Sample:", fc7.head(2).to_dict())
 
     # ── Weather + staffing table ────────────────────────────────────────────
     st.markdown('<div class="sec">Daily Breakdown & Staffing Guide</div>', unsafe_allow_html=True)
@@ -653,41 +640,40 @@ elif st.session_state.page == "client":
 
     # ── Visitor timeline ───────────────────────────────────────────────────
     st.markdown('<div class="sec">Visitor Forecast Overview</div>', unsafe_allow_html=True)
+    try:
+        all_fc = build_forecast(n_days)
+        x_labels = [str(r["weekday_short"]) for _,r in all_fc.iterrows()]
+        y_vals   = [int(v) for v in all_fc["visitors"].tolist()]
+        best_y   = int(top["visitors"])
+        best_wd  = str(top["weekday_short"])
 
-    all_fc = build_forecast(n_days)
-    best_date = top["date"].strftime("%d.%m")
-
-    x_labels = [r["date"].strftime("%d.%m") for _,r in all_fc.iterrows()]
-    y_vals    = all_fc["visitors"].tolist()
-    best_x    = top["date"].strftime("%d.%m")
-    best_y    = top["visitors"]
-
-    fig_ln = go.Figure()
-    fig_ln.add_trace(go.Scatter(
-        x=x_labels, y=y_vals,
-        mode="lines+markers",
-        line=dict(color="#0ea5e9", width=2.5),
-        marker=dict(size=7, color="#38bdf8"),
-        fill="tozeroy",
-        fillcolor="rgba(14,165,233,0.07)",
-        showlegend=False,
-    ))
-    fig_ln.add_trace(go.Scatter(
-        x=[best_x], y=[best_y],
-        mode="markers",
-        marker=dict(size=16, color="#4ade80"),
-        name="Best day",
-        showlegend=True,
-    ))
-    fig_ln.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#94a3b8"),
-        xaxis=dict(showgrid=False),
-        yaxis=dict(gridcolor="#1e3a5f", title="Expected visitors"),
-        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color="#4ade80")),
-        height=290, margin=dict(t=20,b=10,l=0,r=10),
-    )
-    st.plotly_chart(fig_ln, use_container_width=True)
+        fig_ln = go.Figure()
+        fig_ln.add_trace(go.Scatter(
+            x=x_labels, y=y_vals,
+            mode="lines+markers",
+            line=dict(color="#0ea5e9", width=2.5),
+            marker=dict(size=7, color="#38bdf8"),
+            fill="tozeroy",
+            fillcolor="rgba(14,165,233,0.07)",
+            showlegend=False,
+        ))
+        fig_ln.add_trace(go.Scatter(
+            x=[best_wd], y=[best_y],
+            mode="markers",
+            marker=dict(size=16, color="#4ade80"),
+            name="Best day",
+        ))
+        fig_ln.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#94a3b8"),
+            xaxis=dict(showgrid=False),
+            yaxis=dict(gridcolor="#1e3a5f", title="Expected visitors"),
+            height=290, margin=dict(t=20,b=10,l=0,r=10),
+        )
+        st.plotly_chart(fig_ln, use_container_width=True)
+    except Exception as e:
+        st.error(f"Chart error: {e}")
+        st.write("top keys:", dict(top))
 
     # ── Tips ───────────────────────────────────────────────────────────────
     st.markdown('<div class="sec">💡 Visitor Tips</div>', unsafe_allow_html=True)
