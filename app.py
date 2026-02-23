@@ -84,7 +84,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
 /* selectbox / radio labels */
 .stSelectbox label, .stRadio label, .stSlider label { color:#94a3b8 !important; font-size:.85rem !important; }
 
-h1,h2,h3 {color:#000000;}
+h1,h2,h3 {color:#ffffff;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -266,7 +266,7 @@ if st.session_state.page == "home":
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">📊</div>
             <h2 style="margin:10px 0 6px; font-size:1.5rem;">Manager Dashboard</h2>
-            <p style="color:#FFFFFF; font-size:.9rem; margin-bottom:20px;">
+            <p style="color:#ffffff; font-size:.9rem; margin-bottom:20px;">
                 7-day forecast, monthly outlook, weather integration,
                 staffing signals and historical trends.
             </p>
