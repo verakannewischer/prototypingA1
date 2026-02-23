@@ -48,8 +48,8 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
     padding: 22px 26px;
 }
 .kpi-num  { font-size: 2.4rem; font-weight: 800; color: #38bdf8; line-height:1.1; }
-.kpi-lbl  { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
-.kpi-sub  { font-size: 0.78rem; margin-top: 6px; color: #94a3b8; }
+.kpi-lbl  { font-size: 0.82rem; color: #ffffff; margin-top: 4px; }
+.kpi-sub  { font-size: 0.78rem; margin-top: 6px; color: #ffffff; }
 .up   { color: #4ade80; }
 .down { color: #f87171; }
 
@@ -70,7 +70,7 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
       padding:18px 20px; margin-bottom:10px;}
 .rec-rank {font-size:1.8rem; line-height:1;}
 .rec-date {font-size:1.1rem; font-weight:700; color:#e2e8f0; margin-top:4px;}
-.rec-detail{font-size:.84rem; color:#94a3b8; margin-top:3px;}
+.rec-detail{font-size:.84rem; color:#e2e8f0; margin-top:3px;}
 
 /* Buttons */
 .stButton>button {
@@ -113,8 +113,8 @@ WX_COLS    = meta["wx_cols"]
 TC_COLS    = meta["tc_cols"]
 
 # ── Weather API  (Open-Meteo, no key needed) ──────────────────────────────────
-LAT, LON   = 52.0833, 8.75          # Bad Salzuflen
-CITY_NAME  = "Bad Salzuflen"
+LAT, LON   = 52.0833, 8.75          # Leisure City (anonymised)
+CITY_NAME  = "Leisure City"
 
 @st.cache_data(ttl=3600)
 def fetch_weather(days: int = 14):
@@ -238,7 +238,7 @@ if st.session_state.page == "home":
         <p style="font-size:1.25rem; color:#38bdf8; font-weight:600; margin:0;">
             Capacity Intelligence Viewer
         </p>
-        <p style="font-size:1rem; color:#64748b; margin-top:12px; max-width:520px; margin-left:auto; margin-right:auto;">
+        <p style="font-size:1rem; color:#cbd5e1; margin-top:12px; max-width:520px; margin-left:auto; margin-right:auto;">
             AI-powered visitor forecasts for smarter operations and better guest experiences —
             powered by 17 years of real data and live weather from {city}.
         </p>
@@ -252,7 +252,7 @@ if st.session_state.page == "home":
         st.markdown(f"""
         <div style="text-align:center; margin-bottom:40px;">
             <span style="background:#0f2340; border:1px solid #1e3a5f; border-radius:20px;
-                         padding:8px 20px; font-size:.9rem; color:#94a3b8;">
+                         padding:8px 20px; font-size:.9rem; color:#e2e8f0;">
                 📍 {CITY_NAME} · Today: {_wx_icon(t['weather_label'])} {t['weather_label'].title()} · 
                 {_tc_icon(t['temp_category'])} {t['temp_avg']:.0f}°C
             </span>
@@ -266,7 +266,7 @@ if st.session_state.page == "home":
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">📊</div>
             <h2 style="margin:10px 0 6px; font-size:1.5rem;">Manager Dashboard</h2>
-            <p style="color:#64748b; font-size:.9rem; margin-bottom:20px;">
+            <p style="color:#e2e8f0; font-size:.9rem; margin-bottom:20px;">
                 7-day forecast, monthly outlook, weather integration,
                 staffing signals and historical trends.
             </p>
@@ -279,7 +279,7 @@ if st.session_state.page == "home":
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">🔍</div>
             <h2 style="margin:10px 0 6px; font-size:1.5rem;">Plan My Visit</h2>
-            <p style="color:#64748b; font-size:.9rem; margin-bottom:20px;">
+            <p style="color:#e2e8f0; font-size:.9rem; margin-bottom:20px;">
                 Tell us your preferences — we'll find your perfect day
                 based on crowd levels and weather.
             </p>
@@ -289,7 +289,7 @@ if st.session_state.page == "home":
 
     # Model badge
     st.markdown(f"""
-    <p style="text-align:center; color:#334155; font-size:.78rem; margin-top:50px;">
+    <p style="text-align:center; color:#94a3b8; font-size:.78rem; margin-top:50px;">
         Model accuracy ≈ ±{meta['cv_mae']:.0f} visitors/day &nbsp;·&nbsp;
         R² {meta['r2']:.2f} &nbsp;·&nbsp;
         Trained on 6 000+ daily records (2008–2025)
@@ -592,7 +592,7 @@ elif st.session_state.page == "client":
                 Unfortunately the weather forecast shows no sunny days for your selected period.
                 Here is what is available: {wx_summary}
             </div>
-            <div style="color:#94a3b8; font-size:.82rem; margin-top:4px;">
+            <div style="color:#e2e8f0; font-size:.82rem; margin-top:4px;">
                 Showing the best options based on your other preferences.
             </div>
         </div>
@@ -628,7 +628,7 @@ elif st.session_state.page == "client":
         st.markdown(f"""
         <div class="card" style="text-align:center; padding:20px;">
             <div style="font-size:2rem; font-weight:800; color:{gauge_color};">{top['visitors']:,}</div>
-            <div style="font-size:.8rem; color:#cbd5e1; margin:6px 0 10px;">Expected visitors</div>
+            <div style="font-size:.8rem; color:#ffffff; margin:6px 0 10px;">Expected visitors</div>
             <div style="background:#1e3a5f; border-radius:8px; height:12px; width:100%;">
                 <div style="background:{gauge_color}; width:{pct}%; height:12px; border-radius:8px;"></div>
             </div>
