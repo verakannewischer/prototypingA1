@@ -48,9 +48,9 @@ section[data-testid="stSidebar"] * { color: #cbd5e1 !important; }
     padding: 22px 26px;
 }
 .kpi-num  { font-size: 2.4rem; font-weight: 800; color: #38bdf8; line-height:1.1; }
-.kpi-lbl  { font-size: 0.82rem; color: #64748b; margin-top: 4px; }
+.kpi-lbl  { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
 .kpi-sub  { font-size: 0.78rem; margin-top: 6px; color: #94a3b8; }
-.up   { color: #34d399; }
+.up   { color: #4ade80; }
 .down { color: #f87171; }
 
 /* Section title */
@@ -576,6 +576,28 @@ elif st.session_state.page == "client":
     fc["score"] = fc.apply(score, axis=1)
     fc_ranked   = fc.sort_values("score", ascending=False).reset_index(drop=True)
 
+    # ── Sunny preference warning ───────────────────────────────────────────
+    sunny_requested = "Sunny" in wx_pref
+    sunny_available = any(r["wx"] == "sunny" for _, r in fc.iterrows())
+    if sunny_requested and not sunny_available:
+        wx_counts = fc["wx"].value_counts().to_dict()
+        wx_summary = " · ".join([f"{_wx_icon(k)} {k.title()} ({v}d)" for k,v in wx_counts.items()])
+        st.markdown(f"""
+        <div style="background:#1c1200; border:1px solid #854d0e; border-radius:12px;
+                    padding:16px 20px; margin-bottom:16px;">
+            <div style="color:#fbbf24; font-weight:700; font-size:1rem;">
+                ☀️ No sunny days in the forecast window
+            </div>
+            <div style="color:#e2e8f0; font-size:.9rem; margin-top:6px;">
+                Unfortunately the weather forecast shows no sunny days for your selected period.
+                Here is what is available: {wx_summary}
+            </div>
+            <div style="color:#94a3b8; font-size:.82rem; margin-top:4px;">
+                Showing the best options based on your other preferences.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
     # ── Top pick hero ──────────────────────────────────────────────────────
     top = fc_ranked.iloc[0]
     cl, bcls, btxt = crowd(top["visitors"])
@@ -588,10 +610,10 @@ elif st.session_state.page == "client":
     with h1:
         st.markdown(f"""
         <div class="card" style="border:2px solid #0ea5e9; padding:28px 30px;">
-            <div style="font-size:2rem; font-weight:800; color:#38bdf8;">
+            <div style="font-size:2rem; font-weight:800; color:#ffffff;">
                 {top['weekday']}  ·  {top['date'].strftime('%d %B %Y')}
             </div>
-            <div style="font-size:1rem; color:#94a3b8; margin-top:10px;">
+            <div style="font-size:1rem; color:#e2e8f0; margin-top:10px;">
                 {_wx_icon(top['wx'])} {top['wx'].title()} &nbsp;|&nbsp;
                 {_tc_icon(top['tc'])} {tmp_str} &nbsp;|&nbsp;
                 👥 ~{top['visitors']:,} visitors expected
@@ -606,11 +628,11 @@ elif st.session_state.page == "client":
         st.markdown(f"""
         <div class="card" style="text-align:center; padding:20px;">
             <div style="font-size:2rem; font-weight:800; color:{gauge_color};">{top['visitors']:,}</div>
-            <div style="font-size:.8rem; color:#64748b; margin:6px 0 10px;">Expected visitors</div>
+            <div style="font-size:.8rem; color:#cbd5e1; margin:6px 0 10px;">Expected visitors</div>
             <div style="background:#1e3a5f; border-radius:8px; height:12px; width:100%;">
                 <div style="background:{gauge_color}; width:{pct}%; height:12px; border-radius:8px;"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:.7rem; color:#475569; margin-top:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:.7rem; color:#94a3b8; margin-top:4px;">
                 <span>0</span><span>1,000</span><span>2,000</span>
             </div>
         </div>
@@ -678,6 +700,6 @@ elif st.session_state.page == "client":
     # ── Tips ───────────────────────────────────────────────────────────────
     st.markdown('<div class="sec">💡 Visitor Tips</div>', unsafe_allow_html=True)
     t1,t2,t3 = st.columns(3)
-    t1.info("🕐 **Best time to arrive:** Weekday mornings (10–12h) are least crowded even on busy days.")
-    t2.info("📅 **Avoid:** Weekends in summer (Jul–Aug) and school holidays — these consistently peak.")
-    t3.info("🌧️ **Rainy days:** Indoor pools may feel busier. Outdoor areas are quieter and often offer discounts.")
+    t1.info("☀️ **Sunny days** tend to draw the most visitors — if you enjoy a lively atmosphere, pick a sunny forecast. For a quieter experience, cloudy days are your friend.")
+    t2.info("📅 **Avoid weekends** in summer (Jul–Aug) and school holidays — these consistently see peak visitor numbers.")
+    t3.info("🌧️ **Rainy days** are usually the quietest. Indoor thermal areas stay comfortable regardless of weather outside.")
