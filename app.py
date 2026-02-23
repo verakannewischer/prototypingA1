@@ -391,34 +391,6 @@ elif st.session_state.page == "manager":
         })
     st.dataframe(pd.DataFrame(tbl), use_container_width=True, hide_index=True)
 
-    # ── 14-day slider chart ────────────────────────────────────────────────
-    st.markdown('<div class="sec">14-Day Rolling Forecast</div>', unsafe_allow_html=True)
-    st.caption("Drag the range slider below to zoom in on any period.")
-
-    fig14 = go.Figure()
-    fig14.add_trace(go.Scatter(
-        x=[(date.today() + timedelta(days=i)).strftime("%d.%m") for i in range(14)],
-        y=fc["visitors"],
-        mode="lines+markers",
-        line=dict(color="#0ea5e9", width=2.5),
-        marker=dict(size=7, color="#38bdf8"),
-        fill="tozeroy",
-        fillcolor="rgba(14,165,233,0.08)",
-    ))
-    fig14.add_hrect(y0=900, y1=1350, fillcolor="rgba(251,146,60,0.05)", line_width=0)
-    fig14.add_hrect(y0=1350, y1=2500, fillcolor="rgba(248,113,113,0.05)", line_width=0)
-    fig14.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#94a3b8"),
-        xaxis=dict(
-            showgrid=False,
-            rangeslider=dict(visible=True, bgcolor="#0f2340", thickness=0.07),
-        ),
-        yaxis=dict(gridcolor="#1e3a5f", title="Visitors"),
-        height=380, margin=dict(t=20,b=40,l=0,r=10),
-    )
-    st.plotly_chart(fig14, use_container_width=True)
-
     # ── Monthly outlook ────────────────────────────────────────────────────
     st.markdown('<div class="sec">Monthly Visitor Outlook (Next 6 Months)</div>',
                 unsafe_allow_html=True)
