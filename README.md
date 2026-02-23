@@ -1,10 +1,7 @@
 # Vitality Leisure Park — Capacity Intelligence Viewer
 
 A Streamlit prototype predicting daily visitor counts and helping
-guests and managers make smarter decisions.
-
-## Live Demo
-> Deploy on [Streamlit Community Cloud](https://share.streamlit.io) — free.
+guests and managers make decisions.
 
 ## Features
 
@@ -19,7 +16,7 @@ Welcome screen with live weather and navigation to both dashboards.
 - Historical heatmap: weekday × month patterns
 - Year-over-year trend comparison (multi-year selector)
 
-### Plan My Visit (Client)
+### Visitor Dashboard
 - User selects: planning window, crowd preference, weather preference, preferred weekday
 - ML model scores each day and ranks recommendations
 - Medal ranking with crowd badges
