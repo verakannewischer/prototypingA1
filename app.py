@@ -300,6 +300,7 @@ if st.session_state.page == "home":
 # ══════════════════════════════════════════════════════════════════════════════
 elif st.session_state.page == "manager":
     # Back button
+    build_forecast.clear()  # ← add this line temporarily
     st.button("← Back to Home", on_click=nav, args=("home",))
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("# 📊 Manager Dashboard")
