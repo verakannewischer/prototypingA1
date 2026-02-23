@@ -397,7 +397,7 @@ elif st.session_state.page == "manager":
 
     fig14 = go.Figure()
     fig14.add_trace(go.Scatter(
-        x=[r["date"].strftime("%d.%m") for _,r in fc.iterrows()],
+        x=[(date.today() + timedelta(days=i)).strftime("%d.%m") for i in range(14)],
         y=fc["visitors"],
         mode="lines+markers",
         line=dict(color="#0ea5e9", width=2.5),
