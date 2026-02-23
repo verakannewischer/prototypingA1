@@ -588,11 +588,11 @@ elif st.session_state.page == "client":
             <div style="color:#fbbf24; font-weight:700; font-size:1rem;">
                 ☀️ No sunny days in the forecast window
             </div>
-            <div style="color:#000000; font-size:.9rem; margin-top:6px;">
+            <div style="color:#e2e8f0; font-size:.9rem; margin-top:6px;">
                 Unfortunately the weather forecast shows no sunny days for your selected period.
                 Here is what is available: {wx_summary}
             </div>
-            <div style="color:#000000; font-size:.82rem; margin-top:4px;">
+            <div style="color:#e2e8f0; font-size:.82rem; margin-top:4px;">
                 Showing the best options based on your other preferences.
             </div>
         </div>
@@ -613,7 +613,7 @@ elif st.session_state.page == "client":
             <div style="font-size:2rem; font-weight:800; color:#ffffff;">
                 {top['weekday']}  ·  {top['date'].strftime('%d %B %Y')}
             </div>
-            <div style="font-size:1rem; color:#000000; margin-top:10px;">
+            <div style="font-size:1rem; color:#e2e8f0; margin-top:10px;">
                 {_wx_icon(top['wx'])} {top['wx'].title()} &nbsp;|&nbsp;
                 {_tc_icon(top['tc'])} {tmp_str} &nbsp;|&nbsp;
                 👥 ~{top['visitors']:,} visitors expected
