@@ -1,4 +1,4 @@
- """
+"""
 app.py  –  Vitality Leisure Park  –  Capacity Viewer
 """
 
