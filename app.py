@@ -252,7 +252,7 @@ if st.session_state.page == "home":
         st.markdown(f"""
         <div style="text-align:center; margin-bottom:40px;">
             <span style="background:#0f2340; border:1px solid #1e3a5f; border-radius:20px;
-                         padding:8px 20px; font-size:.9rem; color:#000000;">
+                         padding:8px 20px; font-size:.9rem; color:#e2e8f0;">
                 📍 {CITY_NAME} · Today: {_wx_icon(t['weather_label'])} {t['weather_label'].title()} · 
                 {_tc_icon(t['temp_category'])} {t['temp_avg']:.0f}°C
             </span>
