@@ -265,7 +265,7 @@ if st.session_state.page == "home":
         st.markdown("""
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">📊</div>
-            <h2 style="margin:10px 0 6px; font-size:1.5rem;">Manager Dashboard</h2>
+            <h2 style="margin:10px 0 6px; font-size:1.5rem; color:#ffffff;">Manager Dashboard</h2>
             <p style="color:#ffffff; font-size:.9rem; margin-bottom:20px;">
                 7-day forecast, monthly outlook, weather integration,
                 staffing signals and historical trends.
@@ -278,7 +278,7 @@ if st.session_state.page == "home":
         st.markdown("""
         <div class="card" style="text-align:center; padding:36px 28px; min-height:220px;">
             <div style="font-size:3rem;">🔍</div>
-            <h2 style="margin:10px 0 6px; font-size:1.5rem;">Visitor Dashboard</h2>
+            <h2 style="margin:10px 0 6px; font-size:1.5rem; color:#ffffff;">Visitor Dashboard</h2>
             <p style="color:#FFFFFF; font-size:.9rem; margin-bottom:20px;">
                 Tell us your preferences — we'll find your perfect day
                 based on crowd levels and weather.
