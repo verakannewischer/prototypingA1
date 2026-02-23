@@ -220,7 +220,7 @@ def build_forecast(n: int = 14):
 if "page" not in st.session_state:
     st.session_state.page = "home"
 
-def go(p): st.session_state.page = p
+def nav(p): st.session_state.page = p
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  HOME / LANDING
@@ -272,7 +272,7 @@ if st.session_state.page == "home":
             </p>
         </div>
         """, unsafe_allow_html=True)
-        st.button("Open Manager Dashboard →", key="go_mgr", on_click=go, args=("manager",))
+        st.button("Open Manager Dashboard →", key="go_mgr", on_click=nav, args=("manager",))
 
     with c2:
         st.markdown("""
@@ -285,7 +285,7 @@ if st.session_state.page == "home":
             </p>
         </div>
         """, unsafe_allow_html=True)
-        st.button("Find My Best Day →", key="go_client", on_click=go, args=("client",))
+        st.button("Find My Best Day →", key="go_client", on_click=nav, args=("client",))
 
     # Model badge
     st.markdown(f"""
@@ -301,7 +301,7 @@ if st.session_state.page == "home":
 # ══════════════════════════════════════════════════════════════════════════════
 elif st.session_state.page == "manager":
     # Back button
-    st.button("← Back to Home", on_click=go, args=("home",))
+    st.button("← Back to Home", on_click=nav, args=("home",))
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("# 📊 Manager Dashboard")
     st.markdown("*Visitor forecast and operational insights for Vitality Leisure Park*")
@@ -526,7 +526,7 @@ elif st.session_state.page == "manager":
 #  CLIENT – PLAN MY VISIT
 # ══════════════════════════════════════════════════════════════════════════════
 elif st.session_state.page == "client":
-    st.button("← Back to Home", on_click=go, args=("home",))
+    st.button("← Back to Home", on_click=nav, args=("home",))
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("# 🔍 Plan My Visit")
     st.markdown("*Tell us your preferences and we'll find your perfect day.*")
